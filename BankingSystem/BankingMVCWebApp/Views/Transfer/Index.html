@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Money Transfer - Transfer Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            color: #333;
+            margin: 0;
+            font-size: 28px;
+        }
+        .account-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            border: 1px solid #dee2e6;
+        }
+        .account-info h2 {
+            margin-top: 0;
+            color: #495057;
+            font-size: 18px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #555;
+        }
+        .info-value {
+            color: #333;
+        }
+        .balance {
+            color: #28a745;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .transfer-form {
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        .btn-transfer {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+        }
+        .btn-transfer:hover {
+            background-color: #218838;
+        }
+        .btn-logout {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-logout:hover {
+            background-color: #5a6268;
+        }
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+        }
+        .transaction-details {
+            background-color: #e7f3ff;
+            padding: 20px;
+            border-radius: 5px;
+            border: 1px solid #b3d9ff;
+            margin-top: 20px;
+        }
+        .transaction-details h3 {
+            margin-top: 0;
+            color: #0056b3;
+        }
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Demo Money Transfer</h1>
+        </div>
+
+        <!-- Account Information -->
+        <div class="account-info">
+            <h2>Welcome to Your Account</h2>
+            <div class="info-row">
+                <span class="info-label">Customer Name:</span>
+                <span class="info-value">${currentAccount.customerName}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Account Code:</span>
+                <span class="info-value">${currentAccount.accountCode}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Current Balance:</span>
+                <span class="info-value balance">$${currentAccount.balance}</span>
+            </div>
+        </div>
+
+        <!-- Transfer Form -->
+        <form method="post" action="/transfer" class="transfer-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="receiverCode">Receiver Code:</label>
+                    <input type="text" id="receiverCode" name="receiverCode" 
+                           placeholder="Enter receiver account code" required
+                           value="${transferModel != null ? transferModel.toAccountCode : ''}">
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount:</label>
+                    <input type="number" id="amount" name="amount" 
+                           placeholder="Enter transfer amount" required min="0.01" step="0.01"
+                           value="${transferModel != null ? transferModel.amount : ''}">
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn-transfer">Transfer</button>
+                <a href="/logout" class="btn-logout">Logout</a>
+            </div>
+        </form>
+
+        <!-- Display transfer result if any -->
+        <c:if test="${transferModel != null && transferModel.message != null}">
+            <c:choose>
+                <c:when test="${transferModel.success}">
+                    <div class="success-message">
+                        <strong>Success!</strong> ${transferModel.message}
+                    </div>
+                    <c:if test="${transferModel.transactionId != null}">
+                        <div class="transaction-details">
+                            <h3>Transaction Details</h3>
+                            <div class="info-row">
+                                <span class="info-label">Transaction ID:</span>
+                                <span class="info-value">${transferModel.transactionId}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">From Account:</span>
+                                <span class="info-value">${transferModel.fromAccountCode}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">To Account:</span>
+                                <span class="info-value">${transferModel.toAccountCode}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Amount Transferred:</span>
+                                <span class="info-value">$${transferModel.amount}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">New Balance:</span>
+                                <span class="info-value balance">$${transferModel.currentBalance}</span>
+                            </div>
+                        </div>
+                    </c:if>
+                </c:when>
+                <c:otherwise>
+                    <div class="error-message">
+                        <strong>Error!</strong> ${transferModel.message}
+                    </div>
+                </c:otherwise>
+            </c:choose>
+        </c:if>
+
+        <!-- Sample accounts for testing transfers -->
+        <div class="account-info" style="margin-top: 30px;">
+            <h2>Available Accounts for Transfer Testing:</h2>
+            <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                <thead>
+                    <tr style="background-color: #e9ecef;">
+                        <th style="padding: 8px; text-align: left; border-bottom: 1px solid #dee2e6;">Account Code</th>
+                        <th style="padding: 8px; text-align: left; border-bottom: 1px solid #dee2e6;">Customer Name</th>
+                        <th style="padding: 8px; text-align: left; border-bottom: 1px solid #dee2e6;">Current Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">123456789</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">Ahn Ferguson</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">$500,000</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">987654321</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">John Smith</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">$250,000</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">111111111</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">Alice Johnson</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">$1,000,000</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">222222222</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">Bob Brown</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">$750,000</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">333333333</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">Carol White</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">$300,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Auto-focus on receiver code input
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('receiverCode').focus();
+        });
+
+        // Format amount input
+        document.getElementById('amount').addEventListener('input', function(e) {
+            let value = e.target.value;
+            if (value && !isNaN(value)) {
+                // Basic validation for positive numbers
+                if (parseFloat(value) < 0) {
+                    e.target.value = '';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

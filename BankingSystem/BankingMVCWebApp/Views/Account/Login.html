@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Money Transfer - Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .login-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            max-width: 90%;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-header h1 {
+            color: #333;
+            margin: 0;
+            font-size: 24px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-login:hover {
+            background-color: #0056b3;
+        }
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+        }
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+        .sample-accounts {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+        }
+        .sample-accounts h3 {
+            margin-top: 0;
+            color: #495057;
+            font-size: 16px;
+        }
+        .sample-accounts table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        .sample-accounts th, .sample-accounts td {
+            padding: 5px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .sample-accounts th {
+            background-color: #e9ecef;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>Demo Money Transfer</h1>
+        </div>
+
+        <form method="post" action="/login">
+            <div class="form-group">
+                <label for="customerCode">Customer Code:</label>
+                <input type="text" id="customerCode" name="customerCode" 
+                       placeholder="Enter your customer code" required 
+                       value="${loginModel != null ? loginModel.customerCode : ''}">
+            </div>
+
+            <div class="form-group">
+                <label for="securityCode">Security Code:</label>
+                <input type="password" id="securityCode" name="securityCode" 
+                       placeholder="Enter your security code" required>
+            </div>
+
+            <button type="submit" class="btn-login">Enter</button>
+        </form>
+
+        <!-- Display error message if any -->
+        <c:if test="${loginModel != null && loginModel.errorMessage != null}">
+            <div class="error-message">
+                ${loginModel.errorMessage}
+            </div>
+        </c:if>
+
+        <!-- Display success message if any -->
+        <c:if test="${message != null}">
+            <div class="success-message">
+                ${message}
+            </div>
+        </c:if>
+
+        <!-- Sample accounts for testing -->
+        <div class="sample-accounts">
+            <h3>Sample Accounts for Testing:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer Code</th>
+                        <th>Security Code</th>
+                        <th>Customer Name</th>
+                        <th>Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>123456789</td>
+                        <td>password</td>
+                        <td>Ahn Ferguson</td>
+                        <td>500,000</td>
+                    </tr>
+                    <tr>
+                        <td>987654321</td>
+                        <td>password123</td>
+                        <td>John Smith</td>
+                        <td>250,000</td>
+                    </tr>
+                    <tr>
+                        <td>111111111</td>
+                        <td>mypass</td>
+                        <td>Alice Johnson</td>
+                        <td>1,000,000</td>
+                    </tr>
+                    <tr>
+                        <td>222222222</td>
+                        <td>securepass</td>
+                        <td>Bob Brown</td>
+                        <td>750,000</td>
+                    </tr>
+                    <tr>
+                        <td>333333333</td>
+                        <td>password456</td>
+                        <td>Carol White</td>
+                        <td>300,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Auto-focus on first input
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('customerCode').focus();
+        });
+    </script>
+</body>
+</html>
